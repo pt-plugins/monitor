@@ -4281,9 +4281,9 @@
       "https://beta.traxary.com/"
     ],
     "type": "private",
-    "description": "Traxary 是一个 UNIT3D fork（traxary 平台）的私有 PT 站，目前为 Beta 阶段（适配待验证）",
+    "description": "Traxary 是一个 UNIT3D fork（traxary 平台）的私有 PT 站（站点已关闭）",
     "favicon": "",
-    "isDead": false
+    "isDead": true
   },
   {
     "id": "tu88",
