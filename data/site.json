@@ -4674,12 +4674,12 @@
     "id": "yinguskg",
     "name": "樱花",
     "urls": [
-      "https://pt.ying.us.kg/"
+      "https://pt.yinghuapt.top/"
     ],
     "type": "private",
     "description": "YingUSKG PT站点",
-    "favicon": "./_default_nexusphp.png",
-    "isDead": true
+    "favicon": "",
+    "isDead": false
   },
   {
     "id": "yts",
