@@ -1830,6 +1830,18 @@
     "isDead": false
   },
   {
+    "id": "hellohk",
+    "name": "开着玩PT",
+    "urls": [
+      "https://pt.hellohk.me/",
+      "https://pt.ibukifuko.tech/"
+    ],
+    "type": "private",
+    "description": "中文综合PT站；除 9KG 分区（站内 tag）外不启用 H&R，9KG 种子需在下载完成后 25 小时内保种 24 小时",
+    "favicon": "./_default_nexusphp.png",
+    "isDead": false
+  },
+  {
     "id": "hhanclub",
     "name": "憨憨",
     "urls": [
