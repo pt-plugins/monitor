@@ -105,6 +105,17 @@
     "isDead": false
   },
   {
+    "id": "97d",
+    "name": "97D",
+    "urls": [
+      "uggcf://97d.bet/"
+    ],
+    "type": "public",
+    "description": "97D is a Public BitTorrent index for 3X Asian and international media",
+    "favicon": "",
+    "isDead": false
+  },
+  {
     "id": "abtorrents",
     "name": "ABTorrents",
     "urls": [
@@ -1826,7 +1837,7 @@
     ],
     "type": "private",
     "description": "HELLENIC-HD 是一个希腊私有站点，提供电影/剧集/音乐/游戏/软件/书籍/体育资源。支持 Unit3D 官方 JSON API（api/torrents/filter）。",
-    "favicon": "./_default_unit3d.ico",
+    "favicon": "",
     "isDead": false
   },
   {
@@ -1845,7 +1856,8 @@
     "id": "hhanclub",
     "name": "憨憨",
     "urls": [
-      "uggcf://uunapyho.arg/"
+      "uggcf://uunapyho.arg/",
+      "uggcf://uuna.pyho/"
     ],
     "type": "private",
     "description": "",
@@ -3590,6 +3602,17 @@
     "isDead": false
   },
   {
+    "id": "samaritano",
+    "name": "Samaritano",
+    "urls": [
+      "https://samaritano.cc/"
+    ],
+    "type": "private",
+    "description": "Samaritano is a BRAZILIAN Private Torrent Tracker for MOVIES / TV / GENERAL (UNIT3D)",
+    "favicon": "",
+    "isDead": false
+  },
+  {
     "id": "sanpro",
     "name": "伞",
     "urls": [
@@ -3902,7 +3925,8 @@
     "id": "superbits",
     "name": "Superbits",
     "urls": [
-      "uggcf://fhcreovgf.bet/"
+      "uggcf://fhcreovgf.bet/",
+      "uggcf://fhcreovgf.pp/"
     ],
     "type": "private",
     "description": "Sveriges största bittorrent tracker.",
