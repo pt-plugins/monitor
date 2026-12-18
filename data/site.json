@@ -83,6 +83,18 @@
     "isDead": true
   },
   {
+    "id": "52bt",
+    "name": "52BT",
+    "urls": [
+      "https://1czr17js.529075.xyz/",
+      "https://5dnq5vkq.529076.xyz/"
+    ],
+    "type": "public",
+    "description": "52BT is a Public tracker for MOVIES / TV / MUSIC / GENERAL",
+    "favicon": "",
+    "isDead": false
+  },
+  {
     "id": "52movie",
     "name": "52movie",
     "urls": [
@@ -213,6 +225,17 @@
     ],
     "type": "public",
     "description": "Anibt is a CHINESE Public aggregate indexer for ANIME",
+    "favicon": "",
+    "isDead": false
+  },
+  {
+    "id": "anilibria",
+    "name": "Anilibria",
+    "urls": [
+      "https://aniliberty.top/"
+    ],
+    "type": "public",
+    "description": "Anilibria is a russian-language anime distribution platform (public)",
     "favicon": "",
     "isDead": false
   },
@@ -593,6 +616,21 @@
     ],
     "type": "private",
     "description": "Broken Stones is a Private site for MacOS and iOS APPS / GAMES",
+    "favicon": "",
+    "isDead": false
+  },
+  {
+    "id": "btdirectory",
+    "name": "BTdirectory",
+    "urls": [
+      "https://www.btmulu.cyou/",
+      "https://btmulu.live/",
+      "https://www.btmulu.cfd/",
+      "https://www.btmulu.help/",
+      "https://www.btmulu.beauty/"
+    ],
+    "type": "public",
+    "description": "BTdirectory (BT目录) is a Public DHT Crawler",
     "favicon": "",
     "isDead": false
   },
@@ -1099,6 +1137,17 @@
     "isDead": false
   },
   {
+    "id": "divxtotal",
+    "name": "DivxTotal",
+    "urls": [
+      "https://divxtotal.foo/"
+    ],
+    "type": "public",
+    "description": "DivxTotal is a SPANISH public site for Movies, TV series and Software",
+    "favicon": "",
+    "isDead": false
+  },
+  {
     "id": "dmhy",
     "name": "動漫花園資源網",
     "urls": [
@@ -1207,6 +1256,17 @@
     ],
     "type": "private",
     "description": "eMuwarez（eMz）是一个西班牙私有站点，提供电影/剧集/音乐/游戏/软件资源。支持 Unit3D 官方 JSON API（api/torrents/filter）。",
+    "favicon": "",
+    "isDead": false
+  },
+  {
+    "id": "epublibre",
+    "name": "EpubLibre",
+    "urls": [
+      "https://www.epublibre.org/"
+    ],
+    "type": "public",
+    "description": "EpubLibre is a Public site for Spanish-language ebooks (Más libros, Más libres)",
     "favicon": "",
     "isDead": false
   },
@@ -2174,6 +2234,17 @@
     "isDead": true
   },
   {
+    "id": "knaben",
+    "name": "Knaben",
+    "urls": [
+      "https://knaben.org/"
+    ],
+    "type": "public",
+    "description": "Knaben is a Public torrent meta-search engine",
+    "favicon": "",
+    "isDead": false
+  },
+  {
     "id": "kufei",
     "name": "库非",
     "urls": [
@@ -2382,6 +2453,22 @@
     ],
     "type": "public",
     "description": "Mac Torrents Download（torrentmac.net）是公开的 macOS 软件/游戏资源站，种子文件在文章页给出",
+    "favicon": "",
+    "isDead": false
+  },
+  {
+    "id": "magnetcat",
+    "name": "磁力猫",
+    "urls": [
+      "https://magnetcatcat.com/",
+      "https://clmclm.com/",
+      "https://u7ngg047.8800591.xyz/",
+      "https://iwnczqz9.8800592.xyz/",
+      "https://k1dmgrpo.8800593.xyz/",
+      "https://i5s2o6zc.8800594.xyz/"
+    ],
+    "type": "public",
+    "description": "Magnet Cat is a Public Tracker for MOVIES / TV / GENERAL",
     "favicon": "",
     "isDead": false
   },
@@ -3900,6 +3987,17 @@
     "isDead": true
   },
   {
+    "id": "subsplease",
+    "name": "SubsPlease",
+    "urls": [
+      "https://subsplease.org/"
+    ],
+    "type": "public",
+    "description": "SubsPlease is a Public site for anime releases (HorribleSubs/Erai replacement)",
+    "favicon": "",
+    "isDead": false
+  },
+  {
     "id": "sugoimusic",
     "name": "SugoiMusic",
     "urls": [
@@ -4168,7 +4266,8 @@
     "name": "TorrentGalaxyClone",
     "urls": [
       "https://torrentgalaxy.online/",
-      "https://torrentgalaxy.info/"
+      "https://torrentgalaxy.info/",
+      "https://torrentgalaxy.one/"
     ],
     "type": "public",
     "description": "TorrentGalaxyClone（TGx）是一个公共 BT 站点，主要提供 MOVIES / TV / GENERAL 资源",
@@ -4465,6 +4564,17 @@
     ],
     "type": "private",
     "description": "upload.cx",
+    "favicon": "",
+    "isDead": false
+  },
+  {
+    "id": "v3x",
+    "name": "V3X",
+    "urls": [
+      "https://v3x.club/"
+    ],
+    "type": "private",
+    "description": "V3X is a FRENCH Private Torrent Tracker for MOVIES / TV / GENERAL",
     "favicon": "",
     "isDead": false
   },
