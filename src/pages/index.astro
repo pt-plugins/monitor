@@ -156,14 +156,17 @@ function formatTime(iso: string | null): string {
     grid-column: 1 / -1;
   }
 
-  /* Stacked panel: the counters own the whole line. */
-  @media (max-width: 55rem) {
+  /* Stacked panel: the counters own the whole line. The threshold matches the
+     width below which the counters and the 26-week heatmap stop sharing a row
+     (and CheckHeatmap's own full-width threshold), so they never wrap into a
+     narrow two-column block on a line by themselves. */
+  @media (max-width: 70rem) {
     .stats-bar { width: 100%; }
   }
 
   /* Five even tiles fit, so Uptime takes its place in the row rather than
      stretching into a banner the width of the card. */
-  @media (min-width: 36rem) and (max-width: 55rem) {
+  @media (min-width: 36rem) and (max-width: 70rem) {
     .stats-bar { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .stat-item--uptime { grid-column: auto; }
   }

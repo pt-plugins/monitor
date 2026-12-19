@@ -14,6 +14,9 @@ interface Props {
 }
 
 const { days, weeks = 26 } = Astro.props;
+// Half a year is the hard ceiling: the grid never grows a 27th column for a
+// few leftover days of an older week.
+const windowWeeks = Math.min(26, Math.max(1, Math.floor(weeks)));
 
 const MS_PER_DAY = 86_400_000;
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -53,13 +56,21 @@ interface Cell {
   level: number;
 }
 
-// Window: the newest `weeks` weeks, widened to whole weeks so every column is a
-// Monday-to-Sunday block.
-const visible = days.slice(Math.max(0, days.length - weeks * 7));
+// Window: at most the newest `windowWeeks` Monday-to-Sunday columns. Anchor
+// the grid to the week containing the newest day so widening the ends can
+// never spill into an extra column; days older than that window are dropped.
+const firstDayMs = utcMs(days[0].date);
+const lastDayMs = utcMs(days[days.length - 1].date);
+const alignedFirstMs = firstDayMs - weekdayIndex(firstDayMs) * MS_PER_DAY;
+const lastWeekStartMs = lastDayMs - weekdayIndex(lastDayMs) * MS_PER_DAY;
+const gridStartMs = Math.max(alignedFirstMs, lastWeekStartMs - (windowWeeks - 1) * 7 * MS_PER_DAY);
+const gridEndMs = lastWeekStartMs + 6 * MS_PER_DAY;
+const visible = days.filter((d) => {
+  const ms = utcMs(d.date);
+  return ms >= gridStartMs && ms <= gridEndMs;
+});
 const firstMs = utcMs(visible[0].date);
 const lastMs = utcMs(visible[visible.length - 1].date);
-const gridStartMs = firstMs - weekdayIndex(firstMs) * MS_PER_DAY;
-const gridEndMs = lastMs + (6 - weekdayIndex(lastMs)) * MS_PER_DAY;
 // Both ends are week-aligned, so the day count is always a whole number of weeks.
 const weekCount = (Math.round((gridEndMs - gridStartMs) / MS_PER_DAY) + 1) / 7;
 
@@ -314,7 +325,7 @@ const gridLabel =
   /* Mirrors the panel's stack threshold in index.astro: on a line of its own,
      the card takes the full width instead of shrinking to its content, so it
      lines up with the counters above it. */
-  @media (max-width: 55rem) {
+  @media (max-width: 70rem) {
     .heatmap { width: 100%; }
   }
 
