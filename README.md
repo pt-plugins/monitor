@@ -255,8 +255,8 @@ pages; this one measures **the site**, so every page gets its own grid.
   there is nothing to be relative to for a single site, and "80% is the best this site ever managed" would read as
   good when it is not.
 - A day the record does not reach — before the site's first check, or after the last run — is an outline, not a 0%:
-  "not measured" and "measured, and down" are different answers. The series is contiguous from the site's own first
-  check through today, so a lapse in monitoring shows as a run of outlines instead of the window shrinking.
+  "not measured" and "measured, and down" are different answers. A day inside that span with no checks at all is
+  grey, matching the dashboard's 0-run days, so a lapse in monitoring is not mistaken for an outage.
 - The counters are **Worst day**, **Longest outage**, **Days with downtime** and **Current streak**. There is
   deliberately no "best day": a site is usually perfect, so the best day is 100% on whichever date the tie-break lands
   on and says nothing. These four answer how bad it got, how long it stayed bad, how much of the window was spoiled,

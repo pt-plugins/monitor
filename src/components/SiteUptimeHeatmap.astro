@@ -247,6 +247,8 @@ const gridLabel =
                   class={`hm-cell hm-cell--l${cell.level}`}
                   title={`${cell.date} · ${cell.day.uptime}% · ${cell.day.up}/${cell.day.checks} checks`}
                 ></span>
+              ) : cell.day ? (
+                <span class="hm-cell hm-cell--l0" title={`${cell.date} · ${cell.day.checks} checks`}></span>
               ) : (
                 <span class="hm-cell hm-cell--blank"></span>
               ),
@@ -406,15 +408,18 @@ const gridLabel =
    * the success one rather than darkening a single hue: a red square and a pale
    * green one have to be told apart at a glance, not by comparing tints.
    */
+  /* A day in the series with no checks (monitoring lapsed) gets the same grey
+     as the dashboard's 0-run days instead of an empty outline. */
+  .hm-cell--l0 { background: color-mix(in srgb, var(--color-text-secondary) 16%, transparent); }
   .hm-cell--l1 { background: var(--color-down); }
   .hm-cell--l2 { background: color-mix(in srgb, var(--color-down) 45%, transparent); }
   .hm-cell--l3 { background: color-mix(in srgb, var(--color-warn) 60%, transparent); }
   .hm-cell--l4 { background: color-mix(in srgb, var(--color-up) 45%, transparent); }
   .hm-cell--l5 { background: var(--color-up); }
 
-  /* Days the record does not reach — before the site's first check, after the
-     last run, or a day monitoring did not run at all: an outline, so they read
-     as "not measured" rather than "measured, and down". */
+  /* Days outside the site's recorded span — before the first check or after
+     the last run: an outline, so they read as "not measured" rather than
+     "measured, and down". */
   .hm-cell--blank {
     background: transparent;
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-border) 70%, transparent);
