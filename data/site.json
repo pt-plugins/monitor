@@ -191,7 +191,7 @@
       "uggcf://nvgure.pp/"
     ],
     "type": "private",
-    "description": "",
+    "description": "Aither is a Private Torrent Tracker for Movies / TV / FANRES.",
     "favicon": "",
     "isDead": false
   },
@@ -394,7 +394,7 @@
       "https://aura4k.net/"
     ],
     "type": "private",
-    "description": "",
+    "description": "AURA4K is a Private Torrent Tracker for UHD Movies & TV Shows.",
     "favicon": "",
     "isDead": true
   },
@@ -593,7 +593,7 @@
       "uggcf://oyhgbcvn.pp/"
     ],
     "type": "private",
-    "description": "",
+    "description": "Blutopia is a Private Torrent Tracker for Movies / TV / FANRES / ProRes Trailers.",
     "favicon": "",
     "isDead": false
   },
@@ -710,7 +710,7 @@
       "uggcf://pnclonenoe.pbz/"
     ],
     "type": "private",
-    "description": "",
+    "description": "CapybaraBR is a Brazilian Private Torrent Tracker for General Releases.",
     "favicon": "",
     "isDead": false
   },
@@ -842,7 +842,7 @@
       "uggcf://pvarzngvx.arg/"
     ],
     "type": "private",
-    "description": "",
+    "description": "Cinematik is a Private Torrent Tracker for classic, art-house and rare films.",
     "favicon": "",
     "isDead": false
   },
@@ -1547,7 +1547,7 @@
       "uggcf://jjj.uncclsnccl.arg/"
     ],
     "type": "private",
-    "description": "",
+    "description": "HappyFappy is a Private Torrent Tracker for XXX Releases.",
     "favicon": "",
     "isDead": false
   },
@@ -1602,7 +1602,7 @@
       "uggcf://uqnern.pyho/"
     ],
     "type": "private",
-    "description": "",
+    "description": "HDArea is a Chinese Private HD Tracker for Movies, TV, Animation, Docs and Sport.",
     "favicon": "",
     "isDead": false
   },
@@ -1659,7 +1659,7 @@
       "uggcf://uqpvgl.jbex/"
     ],
     "type": "private",
-    "description": "",
+    "description": "HDCity is a Chinese Private HD Tracker.",
     "favicon": "",
     "isDead": false
   },
@@ -1725,7 +1725,7 @@
       "https://hdhome.org/"
     ],
     "type": "private",
-    "description": "",
+    "description": "HDHome is a Chinese Private Torrent Tracker for HD Content.",
     "favicon": "",
     "isDead": false
   },
@@ -1920,7 +1920,7 @@
       "uggcf://uuna.pyho/"
     ],
     "type": "private",
-    "description": "",
+    "description": "HHanClub is a Chinese Private Torrent Tracker for General Releases.",
     "favicon": "",
     "isDead": false
   },
@@ -2131,7 +2131,7 @@
       "uggcf://wcgi4.hf/"
     ],
     "type": "private",
-    "description": "",
+    "description": "JPTV4us is a Japanese Private Torrent Tracker for Movies / TV / Music / General.",
     "favicon": "./_default_unit3d.ico",
     "isDead": false
   },
@@ -2859,7 +2859,7 @@
       "uggcf://abeqvpd.bet/"
     ],
     "type": "private",
-    "description": "",
+    "description": "NordicQuality is a Nordic Private Torrent Tracker for HD / Movies / TV / General.",
     "favicon": "",
     "isDead": false
   },
@@ -3615,7 +3615,7 @@
       "https://rocket-hd.cc/"
     ],
     "type": "private",
-    "description": "",
+    "description": "RocketHD is a German Private Torrent Tracker for Movies / TV.",
     "favicon": "",
     "isDead": false
   },
@@ -3804,7 +3804,7 @@
       "uggcf://funervfynaq.bet/"
     ],
     "type": "private",
-    "description": "",
+    "description": "ShareIsland is an Italian Private Torrent Tracker for Movies / Music / General Releases.",
     "favicon": "",
     "isDead": false
   },
@@ -4417,7 +4417,7 @@
     "type": "public",
     "description": "TR4KER is a FRENCH Semi-Private Torrent Tracker for MOVIES / TV / GENERAL",
     "favicon": "",
-    "isDead": false
+    "isDead": true
   },
   {
     "id": "trancetraffic",
@@ -4481,7 +4481,7 @@
       "https://u2.dmhy.org/"
     ],
     "type": "private",
-    "description": "",
+    "description": "U2 is a Chinese Private Torrent Tracker dedicated to Anime.",
     "favicon": "./dmhy.ico",
     "isDead": false
   },
@@ -4650,7 +4650,7 @@
       "uggcf://jvagrefnxhen.arg/"
     ],
     "type": "private",
-    "description": "",
+    "description": "WinterSakura is a Chinese Private Torrent Tracker for Movies / TV / General Releases.",
     "favicon": "",
     "isDead": false
   },
