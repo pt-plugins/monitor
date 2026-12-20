@@ -28,7 +28,20 @@ const isDead = site.currentStatus === "dead";
  * the page embeds only the newest 336 checks — with the monitor's real cadence
  * that is well under three months — while the grid draws whole weeks back.
  */
-const siteDailyUptime = computeSiteDailyUptime(site.id);
+const fullSiteDailyUptime = computeSiteDailyUptime(site.id);
+/*
+ * A dead site is skipped by the monitor, so the unmeasured days its series is
+ * extended through are not a lapse to show: they are days after the record
+ * ended. Stop a dead site's series at its last measured day, so the grid and
+ * the range in its footer end where the evidence does instead of at today.
+ */
+let siteDailyUptimeEnd = fullSiteDailyUptime.length;
+if (isDead) {
+  while (siteDailyUptimeEnd > 0 && fullSiteDailyUptime[siteDailyUptimeEnd - 1].uptime === null) {
+    siteDailyUptimeEnd--;
+  }
+}
+const siteDailyUptime = fullSiteDailyUptime.slice(0, siteDailyUptimeEnd);
 
 function fmtLatency(ms: number | null): string {
   if (ms === null) return "—";

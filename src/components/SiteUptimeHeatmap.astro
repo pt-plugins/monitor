@@ -14,8 +14,9 @@ import type { SiteDailyUptime } from "../lib/types";
 
 interface Props {
   /**
-   * One site's days, oldest first and contiguous through today — the shape
-   * computeSiteDailyUptime returns. Must not be empty.
+   * One site's days, oldest first and contiguous through its last day — today
+   * for an active site, or the last measured day for a dead one. Must not be
+   * empty.
    */
   days: SiteDailyUptime[];
   /** Weeks of history to show; anything older falls out of the window. */
