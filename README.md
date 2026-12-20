@@ -18,20 +18,8 @@ event queues behind whatever else is running in the repository and is delayed �
 the top of the hour — and when the queue is loaded, queued runs are dropped outright rather than run late. None of this
 is reported as an error; the run simply does not happen.
 
-Measured against this repository's own history, the monitor's `*/15` cron has produced — a perfect 15-minute cadence
-would be 96 runs a day:
-
-| Month | Runs/day |
-|---|---|
-| 2026-06 (from the 24th, the first days with data) | 9.3 |
-| 2026-07 | 12.4 |
-| 2026-08 | 17.2 |
-| 2026-09 | 6.2 |
-| 2026-10 | 4.5 |
-
-The median gap between two runs is **89 minutes**, and only 9% of gaps are half an hour or less. So the real cadence
-sits somewhere between a fifth and a twentieth of what the cron asks for, and it drifts with whatever else GitHub is
-running that day.
+The real cadence therefore sits below what the cron asks for, and it drifts with whatever else GitHub is running that
+day.
 
 Nothing in the data model assumes the nominal interval, which is why this degrades gracefully:
 
@@ -257,6 +245,9 @@ pages; this one measures **the site**, so every page gets its own grid.
 - A day the record does not reach — before the site's first check, or after the last run — is an outline, not a 0%:
   "not measured" and "measured, and down" are different answers. A day inside that span with no checks at all is
   grey, matching the dashboard's 0-run days, so a lapse in monitoring is not mistaken for an outage.
+- A dead site is no longer probed, so its series ends at the last measured day instead of being stretched through
+  today: the trailing days after monitoring stopped are not a lapse in the record, and the grid and its range should
+  not read as if they were.
 - The counters are **Worst day**, **Longest outage**, **Days with downtime** and **Current streak**. There is
   deliberately no "best day": a site is usually perfect, so the best day is 100% on whichever date the tie-break lands
   on and says nothing. These four answer how bad it got, how long it stayed bad, how much of the window was spoiled,
