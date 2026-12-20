@@ -18,7 +18,7 @@
     "cleanup": "node scripts/cleanup.mjs"
   },
   "dependencies": {
-    "astro": "^7.4.1",
+    "astro": "^7.5.2",
     "p-queue": "^9.3.0",
     "playwright": "^1.52.0"
   },
