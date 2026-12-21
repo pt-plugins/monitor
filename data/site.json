@@ -204,7 +204,7 @@
     "type": "private",
     "description": "",
     "favicon": "",
-    "isDead": false
+    "isDead": true
   },
   {
     "id": "alpharatio",
@@ -554,6 +554,17 @@
     "isDead": true
   },
   {
+    "id": "bithdtv",
+    "name": "Bit-HDTV",
+    "urls": [
+      "https://www.bit-hdtv.com/"
+    ],
+    "type": "private",
+    "description": "Bit-HDTV is a Private HD Torrent Tracker for MOVIES / TV / AUDIO.",
+    "favicon": "",
+    "isDead": false
+  },
+  {
     "id": "bitporn",
     "name": "BitPorn",
     "urls": [
@@ -623,8 +634,8 @@
     "id": "btdirectory",
     "name": "BTdirectory",
     "urls": [
+      "https://btmulu.net/",
       "https://www.btmulu.cyou/",
-      "https://btmulu.live/",
       "https://www.btmulu.cfd/",
       "https://www.btmulu.help/",
       "https://www.btmulu.beauty/"
@@ -1443,12 +1454,12 @@
   },
   {
     "id": "geminitracker",
-    "name": "GeminiTracker",
+    "name": "G3MINI TR4CK3R",
     "urls": [
       "https://gemini-tracker.org/"
     ],
     "type": "private",
-    "description": "",
+    "description": "G3MINI TR4CK3R is a French Private Torrent Tracker for MOVIES / TV / GENERAL.",
     "favicon": "",
     "isDead": false
   },
@@ -2145,6 +2156,17 @@
     "description": "JPTV.club 是一个专注于日本电视剧、电影和 FANRES（粉丝录像）资源的私有高清种子社区库",
     "favicon": "./_default_unit3d.ico",
     "isDead": true
+  },
+  {
+    "id": "jptvts",
+    "name": "JPTVTS",
+    "urls": [
+      "https://jptvts.us/"
+    ],
+    "type": "private",
+    "description": "JPTVTS is a Private Torrent Tracker for Japanese TV shows and other media.",
+    "favicon": "",
+    "isDead": false
   },
   {
     "id": "kamept",
