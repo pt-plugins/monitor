@@ -262,6 +262,17 @@
     "isDead": false
   },
   {
+    "id": "animecove",
+    "name": "AnimeCove",
+    "urls": [
+      "https://animecove.moe/"
+    ],
+    "type": "private",
+    "description": "AnimeCove (AC) is a Private Torrent Tracker for ANIME",
+    "favicon": "",
+    "isDead": false
+  },
+  {
     "id": "animelovers",
     "name": "ANIMELOVERS",
     "urls": [
@@ -953,6 +964,17 @@
     ],
     "type": "public",
     "description": "CrackingPatching is a Public tracker for Software and Apps",
+    "favicon": "",
+    "isDead": false
+  },
+  {
+    "id": "crumbs",
+    "name": "Crumbs",
+    "urls": [
+      "https://crumbs.wtf/"
+    ],
+    "type": "private",
+    "description": "Crumbs is a Private Torrent Tracker for MUSIC",
     "favicon": "",
     "isDead": false
   },
