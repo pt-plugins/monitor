@@ -18,6 +18,13 @@ const MAX_RETRIES = 3;
 const RETRY_DELAY_MS = 2_000;
 const OVERRIDES_FILE = join(DATA_DIR, "request-overrides.json");
 
+// diting is the first browser fallback for answers the plain fetch could not
+// attribute to the site (Cloudflare WAF, non-Cloudflare 403). The workflow
+// starts it beside the monitor on this address; if it is not running the
+// probe logs the failure and falls through to Playwright, so local runs need
+// no extra setup.
+const DITING_URL = (process.env.DITING_URL || "http://127.0.0.1:8089").replace(/\/+$/, "");
+
 // Sleep helper
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -108,18 +115,84 @@ async function snapshotPage(page) {
 // True when Playwright is looking at Cloudflare's interstitial rather than the
 // site. `cf-mitigated` is Cloudflare's own marker that it authored the
 // response; cf-ray alone is not, since every proxied origin response has one.
-function isCloudflareInterstitial(response, snapshot) {
-  const mitigated = response ? response.headers()["cf-mitigated"] || "" : "";
+function looksLikeCloudflareInterstitial(status, mitigated, snapshot) {
   if (mitigated) return true;
 
-  const title = snapshot.title.toLowerCase();
+  const title = (snapshot.title || "").toLowerCase();
   if (CF_TITLE_MARKERS.some((marker) => title.includes(marker))) return true;
 
-  const status = response ? response.status() : 0;
   return (
     (status === 403 || status === 503) &&
-    CF_SOURCE_MARKERS.some((marker) => snapshot.source.toLowerCase().includes(marker))
+    CF_SOURCE_MARKERS.some((marker) => (snapshot.source || "").toLowerCase().includes(marker))
   );
+}
+
+function isCloudflareInterstitial(response, snapshot) {
+  return looksLikeCloudflareInterstitial(
+    response ? response.status() : 0,
+    response ? response.headers()["cf-mitigated"] || "" : "",
+    snapshot
+  );
+}
+
+// Re-check a URL with diting (`POST /fetch`), a single-binary Rust+V8 browser
+// engine that rides out Cloudflare's managed JS challenge itself (lets the
+// page run, waits for cf_clearance, then re-navigates). A page that lands
+// without the interstitial is the origin answering; anything else is a
+// failed attempt, which the caller turns into "blocked" for a Cloudflare WAF
+// response. The engine budget includes the challenge ride-out, so give it at
+// least 20s even when the plain HTTP probe used a shorter per-attempt timeout.
+async function probeUrlWithDiting(url, timeoutMs) {
+  const logs = [];
+  const start = Date.now();
+  const engineTimeoutMs = Math.max(timeoutMs, 20_000);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), engineTimeoutMs + 5_000);
+  try {
+    const response = await fetch(`${DITING_URL}/fetch`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        url,
+        format: "html",
+        max_chars: 16_000,
+        render_tier: "browser",
+        auto_bypass_challenge: true,
+        timeout_ms: engineTimeoutMs,
+      }),
+      signal: controller.signal,
+    });
+    const latency = Date.now() - start;
+    if (!response.ok) {
+      const detail = (await response.text().catch(() => "")).trim().slice(0, 200);
+      logs.push(`    [diting] HTTP ${response.status}${detail ? ` — ${detail}` : ""} (${latency}ms)`);
+      return { status: "down", latency: null, error: `diting HTTP ${response.status}`, logs };
+    }
+
+    const data = await response.json();
+    const snapshot = {
+      title: typeof data.title === "string" ? data.title : "",
+      source: typeof data.content === "string" ? data.content : "",
+    };
+    const status = typeof data.status === "number" ? data.status : 0;
+    if (looksLikeCloudflareInterstitial(status, "", snapshot)) {
+      logs.push(`    [diting] Cloudflare interstitial still present — "${snapshot.title}" (${latency}ms)`);
+      return { status: "down", latency: null, error: "Cloudflare challenge not passed", logs };
+    }
+    if (status >= 200 && status < 400) {
+      logs.push(`    [diting] HTTP ${status} — "${snapshot.title}" (${latency}ms)`);
+      return { status: "up", latency, logs };
+    }
+    logs.push(`    [diting] HTTP ${status || "?"} — "${snapshot.title}" (${latency}ms)`);
+    return { status: "down", latency: null, error: `diting HTTP ${status || "?"}`, logs };
+  } catch (err) {
+    const latency = Date.now() - start;
+    const errorMsg = err.name === "AbortError" ? "ETIMEDOUT" : err.message;
+    logs.push(`    [diting] ${errorMsg} (${latency}ms)`);
+    return { status: "down", latency: null, error: errorMsg, logs };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 // Re-check a URL in a real browser: the fallback for non-Cloudflare 403s, and
@@ -305,16 +378,25 @@ async function probeUrl(url, retries = MAX_RETRIES, overrides = null) {
   }
 
   // If any attempt was answered by something other than the site, re-check it
-  // in a browser. For a Cloudflare WAF response this is the decisive step: a
-  // page that loads behind the challenge makes the check up; one that does not
-  // was never observed, which is recorded as its own status rather than as an
-  // outage — see the note on "blocked" in README.
+  // in a browser. diting goes first because it can ride out Cloudflare's
+  // managed JS challenge; Playwright remains the last resort. For a
+  // Cloudflare WAF response this is the decisive step: a page that loads
+  // behind the challenge makes the check up; one that does not was never
+  // observed, which is recorded as its own status rather than as an outage —
+  // see the note on "blocked" in README.
   if (needsBrowser) {
     logs.push(
       sawWaf
-        ? `  → Cloudflare WAF in the way, re-checking with Playwright...`
-        : `  → Fetch retries exhausted with non-Cloudflare 403, retrying with Playwright...`
+        ? `  → Cloudflare WAF in the way, re-checking with diting...`
+        : `  → Fetch retries exhausted with non-Cloudflare 403, retrying with diting...`
     );
+    const ditingResult = await probeUrlWithDiting(effectiveUrl, timeoutMs);
+    logs.push(...ditingResult.logs);
+    if (ditingResult.status === "up") {
+      return { status: "up", latency: ditingResult.latency, logs };
+    }
+
+    logs.push(`  → diting could not confirm the page, retrying with Playwright...`);
     const pwResult = await probeUrlWithPlaywright(effectiveUrl);
     logs.push(...pwResult.logs);
     if (pwResult.status === "up") {
@@ -324,11 +406,11 @@ async function probeUrl(url, retries = MAX_RETRIES, overrides = null) {
       return {
         status: "blocked",
         latency: null,
-        error: `Cloudflare WAF: ${pwResult.error || "challenge not passed"}`,
+        error: `Cloudflare WAF: ${ditingResult.error || "challenge not passed"}; Playwright: ${pwResult.error || "challenge not passed"}`,
         logs,
       };
     }
-    lastError = `Playwright fallback: ${pwResult.error || "failed"}`;
+    lastError = `diting: ${ditingResult.error || "failed"}; Playwright fallback: ${pwResult.error || "failed"}`;
   }
 
   return { status: "down", latency: null, error: lastError ?? "All retries exhausted", logs };

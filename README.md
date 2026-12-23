@@ -79,8 +79,10 @@ degrades to the same tile.
 4. If a URL fails, retry up to 3 times (2s delay between attempts)
 5. Site is **UP** if _any_ URL responds; **DOWN** only if _all_ URLs fail
 6. A **Cloudflare WAF** response (403/503 with `cf-ray`) is not an answer from the site, so it is never recorded as
-   up on its own: the probe re-checks the URL in Playwright. If the challenge clears and the page behind it loads,
-   the check is **UP**; if it does not, the check is **BLOCKED** — the origin was never observed.
+   up on its own: the probe re-checks the URL first with **diting** (`DITING_URL`, default
+   `http://127.0.0.1:8089`), a single-binary Rust+V8 browser engine that rides out Cloudflare's managed JS
+   challenge itself, then with Playwright if diting cannot confirm the page. If either loads the page behind the
+   challenge, the check is **UP**; if neither does, the check is **BLOCKED** — the origin was never observed.
    Non-Cloudflare 403s take the same browser fallback but stay **DOWN** when it fails, since the origin did answer.
 7. A **BLOCKED** check is not an outage. It counts as available everywhere a percentage or a day's status is
    computed (so the dashboard reads the site as up), while the per-check history keeps the `blocked` badge so the
