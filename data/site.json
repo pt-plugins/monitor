@@ -4666,6 +4666,17 @@
     "isDead": false
   },
   {
+    "id": "vultu",
+    "name": "vultu",
+    "urls": [
+      "https://vultu.org/"
+    ],
+    "type": "private",
+    "description": "vultu is a BRAZILIAN Private Torrent Tracker for MOVIES / TV / ANIME / GAMES / MUSIC",
+    "favicon": "",
+    "isDead": false
+  },
+  {
     "id": "whupt",
     "name": "珞樱-WHUPT",
     "urls": [
