@@ -23,7 +23,7 @@
       "path": "/login.php"
     },
     "hdarea": {
-      "path": "/signup.php"
+      "path": "/scrape.php?passkey=&info_hash="
     },
     "huno": {
       "path": "/img/huno_web_banner.svg"
@@ -38,6 +38,9 @@
       "path": "/scrape.php?passkey=&info_hash="
     },
     "1ptba": {
+      "path": "/scrape.php?passkey=&info_hash="
+    },
+    "zmpt": {
       "path": "/scrape.php?passkey=&info_hash="
     },
 	"bakabt": {
