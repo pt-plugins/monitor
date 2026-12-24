@@ -214,7 +214,11 @@ function applyOverrides(rawUrl, overrides) {
       const parsed = new URL(url);
       // Normalise the path: ensure it starts with /
       const newPath = overrides.path.startsWith("/") ? overrides.path : `/${overrides.path}`;
-      parsed.pathname = newPath;
+      const queryIndex = newPath.indexOf("?");
+      parsed.pathname = queryIndex === -1 ? newPath : newPath.slice(0, queryIndex);
+      if (queryIndex !== -1) {
+        parsed.search = newPath.slice(queryIndex);
+      }
       url = parsed.toString();
     } catch {
       // If URL parsing fails, ignore path override
