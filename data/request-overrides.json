@@ -23,7 +23,10 @@
       "path": "/login.php"
     },
     "hdarea": {
-      "path": "/scrape.php?passkey=&info_hash="
+      "path": "/scrape.php?passkey=&info_hash=",
+      "headers": {
+        "User-Agent": "qBittorrent/4.5.4"
+      }
     },
     "huno": {
       "path": "/img/huno_web_banner.svg"
@@ -32,16 +35,43 @@
       "path": "/pic/logo2_100.png"
     },
     "ubits": {
-      "path": "/scrape.php?passkey=&info_hash="
+      "path": "/scrape.php?passkey=&info_hash=",
+      "headers": {
+        "User-Agent": "qBittorrent/4.5.4"
+      }
     },
     "ourbits": {
-      "path": "/scrape.php?passkey=&info_hash="
+      "path": "/scrape.php?passkey=&info_hash=",
+      "headers": {
+        "User-Agent": "qBittorrent/4.5.4"
+      }
     },
     "1ptba": {
-      "path": "/scrape.php?passkey=&info_hash="
+      "path": "/scrape.php?passkey=&info_hash=",
+      "headers": {
+        "User-Agent": "qBittorrent/4.5.4"
+      }
     },
     "zmpt": {
-      "path": "/scrape.php?passkey=&info_hash="
+      "path": "/scrape.php?passkey=&info_hash=",
+      "headers": {
+        "User-Agent": "qBittorrent/4.5.4"
+      }
+    },
+    "pthome": {
+      "path": "/announce.php?passkey=",
+      "headers": {
+        "User-Agent": "qBittorrent/4.5.4"
+      }
+    },
+    "zenith": {
+      "path": "/login"
+    },
+    "hdbao": {
+      "path": "/torrentrss.php?passkey=",
+      "headers": {
+        "User-Agent": "qBittorrent/4.5.4"
+      }
     },
 	"bakabt": {
 	  "path": "/resources/css/HereNow.css"
