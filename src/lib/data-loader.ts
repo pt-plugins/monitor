@@ -253,9 +253,10 @@ function buildHistory(entries: RunSiteEntry[], limit: number): SiteSummary["hist
 }
 
 // Per-day status for the last 7 days (oldest first), plus whether any of those
-// checks was the site's own answer. A blocked check counts as up — the same way
-// it does in the uptime share — but a week built only from blocked checks is
-// not a week the site was seen working, and the card has to be able to say so.
+// checks was the site's own answer. A blocked check counts as available in the
+// uptime share, but a day made only of blocked checks stays "blocked" so the
+// card's strip can show that the origin was never observed that day. A week
+// built only from blocked checks is not a week the site was seen working.
 function computeWeekStatus(entries: RunSiteEntry[]): {
   dailyStatus: SiteSummary["dailyStatus"];
   hasRealUp: boolean;
@@ -281,6 +282,7 @@ function computeWeekStatus(entries: RunSiteEntry[]): {
     const up = b?.up ?? 0, blocked = b?.blocked ?? 0, down = b?.down ?? 0;
     const answered = up + blocked;
     if (answered === 0 && down === 0) result.push("nodata");
+    else if (down === 0 && up === 0) result.push("blocked");
     else if (down === 0) result.push("up");
     else if (answered === 0) result.push("down");
     else result.push("mixed");
@@ -469,12 +471,13 @@ export function computeSiteSummaries(): SiteSummary[] {
     const history = buildHistory(entries, HISTORY_LIMIT);
     const { dailyStatus, hasRealUp } = computeWeekStatus(entries);
     // The card's green left edge is a claim about the week, so it is only made
-    // when every measured day is up and at least one of those checks was the
+    // when every measured day is up (a blocked-only day counts as available,
+    // as it does in the uptime share) and at least one of those checks was the
     // site's own answer. An unmeasured day — the strip reaching back past the
     // site's own record, or a run the site was skipped in — is skipped rather
     // than counted against it: silence is not an outage. A week with no real up
     // at all still fails, because then nothing was seen working.
-    const weekHealthy = hasRealUp && dailyStatus.every((s) => s === "up" || s === "nodata");
+    const weekHealthy = hasRealUp && dailyStatus.every((s) => s === "up" || s === "blocked" || s === "nodata");
 
     let currentStatus: SiteSummary["currentStatus"];
     let currentLatency: number | null = null;

@@ -82,10 +82,11 @@ degrades to the same tile.
    up on its own: the probe re-checks the URL in Playwright. If the challenge clears and the page behind it loads,
    the check is **UP**; if it does not, the check is **BLOCKED** — the origin was never observed.
    Non-Cloudflare 403s take the same browser fallback but stay **DOWN** when it fails, since the origin did answer.
-7. A **BLOCKED** check is not an outage. It counts as available everywhere a percentage or a day's status is
-   computed (so the dashboard reads the site as up), while the per-check history keeps the `blocked` badge so the
-   reason a probe was not the site's own answer stays visible. A site is only **DOWN** when every URL failed without
-   a WAF answering for it.
+7. A **BLOCKED** check is not an outage. It counts as available in uptime percentages and in the site card's
+   left-edge week status (so the dashboard reads the site as up), while the per-check history keeps the `blocked`
+   badge so the reason a probe was not the site's own answer stays visible. A day whose checks were all blocked is
+   drawn blue-grey (`#607D8B`) in the site card's day-dots strip rather than up-green. A site is only **DOWN** when
+   every URL failed without a WAF answering for it.
 8. Concurrency limited to 5 sites at a time via `p-queue`
 9. Results saved to `data/uptime/YYYY/MM/DD/HH_MM.json`
 

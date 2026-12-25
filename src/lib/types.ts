@@ -165,7 +165,7 @@ export interface SiteSummary {
   uptime30d: number;
   /** The last 7 days, so it covers the same window as the response-time chart. */
   latency7d: LatencyStats;
-  dailyStatus: Array<"up" | "down" | "mixed" | "nodata">; // last 7 days, oldest first
+  dailyStatus: Array<"up" | "down" | "mixed" | "blocked" | "nodata">; // last 7 days, oldest first
   /**
    * Whether those 7 days are a genuinely clean run: every measured day up, and
    * at least one check in the window the site's own answer rather than a WAF
