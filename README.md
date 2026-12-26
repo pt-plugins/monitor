@@ -329,7 +329,7 @@ is merged into the page's *Checks History* table, which is the single place reco
 
 ### Prerequisites
 
-- Node.js 22.12+ (Astro 7 requires it; CI and `.nvmrc` pin Node 26)
+- Node.js 22.23.4+ (Astro 7.5.3 requires it; CI and `.nvmrc` pin Node 26)
 - pnpm 10+
 - Git
 
