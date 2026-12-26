@@ -22,6 +22,9 @@
     "btetree": {
       "path": "/login.php"
     },
+    "hdbits": {
+      "path": "/simpleCaptcha.php"
+    },
     "hdarea": {
       "path": "/scrape.php?passkey=&info_hash=",
       "headers": {
