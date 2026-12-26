@@ -36,7 +36,7 @@ function formatTime(iso: string | null): string {
   {/* The summary block and the check heatmap are one panel: "how are the
       checks doing" is a single question, answered by the current numbers and
       the shape of the recent activity together. */}
-  <section class="section">
+  <section class="section" data-overall-summary>
     <div class="section-head">
       <h2 class="section-title">Checks Status</h2>
       <p class="updated">
@@ -82,7 +82,7 @@ function formatTime(iso: string | null): string {
       </div>
     ) : (
       <>
-        <section class="section">
+        <section class="section" data-site-section>
           <h2 class="section-title">Up Sites</h2>
           {upSites.length > 0 ? (
             <div class="site-grid">
@@ -93,7 +93,7 @@ function formatTime(iso: string | null): string {
           )}
         </section>
         {downSites.length > 0 && (
-          <section class="section">
+          <section class="section" data-site-section>
             <h2 class="section-title section-title--down">Down Sites</h2>
             <div class="site-grid">
               {downSites.map((site) => <SiteCard site={site} />)}
@@ -101,7 +101,7 @@ function formatTime(iso: string | null): string {
           </section>
         )}
         {deadSites.length > 0 && (
-          <section class="section">
+          <section class="section" data-site-section>
             <h2 class="section-title section-title--dead">Dead Sites</h2>
             <div class="site-grid">
               {deadSites.map((site) => <SiteCard site={site} />)}

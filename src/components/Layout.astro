@@ -13,10 +13,25 @@ const { title, showFilter = true } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en" data-theme-mode="system">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      // Apply an explicit theme before first paint; "system" (the default)
+      // just lets the prefers-color-scheme rules below decide.
+      (function () {
+        try {
+          var theme = localStorage.getItem("ptd-monitor:theme");
+          if (theme === "light" || theme === "dark") {
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.dataset.themeMode = theme;
+          } else {
+            document.documentElement.dataset.themeMode = "system";
+          }
+        } catch (e) {}
+      })();
+    </script>
     <title>{title} — Tracker Site Status</title>
     <link rel="icon" type="image/svg+xml" href="/monitor/favicon.png" />
     <meta name="description" content="Tracker site uptime monitor status page" />
@@ -24,13 +39,10 @@ const { title, showFilter = true } = Astro.props;
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="/monitor" class="logo">
+        <a href="/monitor" class="logo" aria-label="Tracker Site Status">
           <img src="/monitor/icons/logo.svg" alt="" width="24" height="24" class="logo-icon" />
           <span class="logo-text">Tracker Site Status</span>
         </a>
-        <button class="search-toggle" id="search-toggle" aria-label="Toggle search" type="button" hidden={!showFilter}>
-          <img src="/monitor/icons/search.svg" alt="Search" width="20" height="20" class="search-icon" />
-        </button>
         <div class="header-search" id="header-search" hidden={!showFilter}>
           <div class="filter-field">
             <input
@@ -58,14 +70,51 @@ const { title, showFilter = true } = Astro.props;
                 />
               </svg>
             </button>
+            <span id="filter-count" class="filter-count" aria-live="polite"></span>
           </div>
-          <span id="filter-count" class="filter-count"></span>
+          <select id="filter-status" class="filter-select" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="up">Up</option>
+            <option value="blocked">Blocked</option>
+            <option value="down">Down</option>
+            <option value="dead">Dead</option>
+          </select>
+          <select id="filter-type" class="filter-select" aria-label="Filter by type">
+            <option value="all">All types</option>
+            <option value="public">Public</option>
+            <option value="private">Private</option>
+          </select>
         </div>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Theme: System. Switch to Light theme."
+          title="Theme: System (click for Light)"
+        >
+          <svg class="theme-icon theme-icon--system" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="2.5" y="4" width="13" height="9" rx="1.5"></rect>
+            <path d="M6 17.5h6M9 13v4.5"></path>
+            <rect x="16.5" y="9.5" width="5" height="10" rx="1.5"></rect>
+          </svg>
+          <svg class="theme-icon theme-icon--light" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon theme-icon--dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+            <path d="M18 3.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7.7-1.6Z"></path>
+          </svg>
+        </button>
+        <button class="search-toggle" id="search-toggle" aria-label="Toggle search" type="button" hidden={!showFilter}>
+          <img src="/monitor/icons/search.svg" alt="Search" width="20" height="20" class="search-icon" />
+        </button>
       </div>
     </header>
 
     <main class="container">
       <slot />
+      {showFilter && <p class="filter-empty" id="filter-empty" hidden>No sites match the current filters.</p>}
     </main>
 
     <footer class="site-footer">
@@ -88,69 +137,215 @@ const { title, showFilter = true } = Astro.props;
 
     <script>
       (function() {
-        const filterInput = document.getElementById("filter");
-        const filterCount = document.getElementById("filter-count");
-        const toggle = document.getElementById("search-toggle");
-        const searchBox = document.getElementById("header-search");
+        // Theme: system follows prefers-color-scheme, light/dark override it.
+        // The button shows the current mode's icon and cycles
+        // system -> light -> dark. The head snippet applies a stored explicit
+        // theme before first paint.
+        const THEME_KEY = "ptd-monitor:theme";
+        const THEME_ORDER = ["system", "light", "dark"];
+        const THEME_LABELS = { system: "System", light: "Light", dark: "Dark" };
+        const root = document.documentElement;
+        const themeToggle = document.getElementById("theme-toggle");
+        let currentTheme = "system";
 
-        // Search toggle for mobile
-        if (toggle && searchBox) {
-          toggle.addEventListener("click", () => {
-            searchBox.classList.toggle("open");
-            if (searchBox.classList.contains("open")) {
-              filterInput?.focus();
-            }
-          });
-          // Close on outside click
-          document.addEventListener("click", (e) => {
-            if (!searchBox.contains(e.target) && !toggle.contains(e.target)) {
-              searchBox.classList.remove("open");
-            }
+        function readTheme() {
+          try {
+            const stored = localStorage.getItem(THEME_KEY);
+            if (stored === "light" || stored === "dark") return stored;
+          } catch {}
+          return "system";
+        }
+
+        function nextTheme(theme) {
+          return THEME_ORDER[(THEME_ORDER.indexOf(theme) + 1) % THEME_ORDER.length];
+        }
+
+        function applyTheme(choice, persist) {
+          const theme = THEME_ORDER.includes(choice) ? choice : "system";
+          currentTheme = theme;
+          root.dataset.themeMode = theme;
+          if (theme === "light" || theme === "dark") {
+            root.dataset.theme = theme;
+          } else {
+            root.removeAttribute("data-theme");
+          }
+          if (themeToggle) {
+            const next = nextTheme(theme);
+            themeToggle.setAttribute(
+              "aria-label",
+              `Theme: ${THEME_LABELS[theme]}. Switch to ${THEME_LABELS[next]} theme.`,
+            );
+            themeToggle.title = `Theme: ${THEME_LABELS[theme]} (click for ${THEME_LABELS[next]})`;
+          }
+          if (persist) {
+            try {
+              localStorage.setItem(THEME_KEY, theme);
+            } catch {}
+          }
+        }
+
+        if (themeToggle) {
+          applyTheme(readTheme(), false);
+          themeToggle.addEventListener("click", () => applyTheme(nextTheme(currentTheme), true));
+          window.addEventListener("storage", (event) => {
+            if (event.key === THEME_KEY || event.key === null) applyTheme(readTheme(), false);
           });
         }
 
-        // Filter logic
+        const filterInput = document.getElementById("filter");
+
+        // Filter logic: text search plus status/type dropdowns, all mirrored
+        // in the URL query (?q=&status=&type=) so a filtered view can be shared.
         if (filterInput) {
+          const filterCount = document.getElementById("filter-count");
           const filterClear = document.getElementById("filter-clear");
+          const filterField = filterInput.closest(".filter-field");
+          const overallSections = Array.from(document.querySelectorAll("[data-overall-summary]"));
+          const filterEmpty = document.getElementById("filter-empty");
+          const toggle = document.getElementById("search-toggle");
+          const searchBox = document.getElementById("header-search");
+          const statusSelect = document.getElementById("filter-status");
+          const typeSelect = document.getElementById("filter-type");
+          const cards = Array.from(document.querySelectorAll(".site-card"));
+          const validStatuses = new Set(["up", "blocked", "down", "dead"]);
+          const validTypes = new Set(["public", "private"]);
+          let activeStatus = "all";
+          let activeType = "all";
+
+          // Search toggle for mobile
+          if (toggle && searchBox) {
+            toggle.addEventListener("click", () => {
+              searchBox.classList.toggle("open");
+              if (searchBox.classList.contains("open")) {
+                filterInput?.focus();
+              }
+            });
+            // Close on outside click
+            document.addEventListener("click", (e) => {
+              if (!searchBox.contains(e.target) && !toggle.contains(e.target)) {
+                searchBox.classList.remove("open");
+              }
+            });
+          }
+
+          function syncSelects() {
+            if (statusSelect) {
+              statusSelect.value = activeStatus;
+              statusSelect.dataset.active = String(activeStatus !== "all");
+            }
+            if (typeSelect) {
+              typeSelect.value = activeType;
+              typeSelect.dataset.active = String(activeType !== "all");
+            }
+          }
+
+          function readStateFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const q = params.get("q") || "";
+            const statusParam = (params.get("status") || "").toLowerCase();
+            const typeParam = (params.get("type") || "").toLowerCase();
+            activeStatus = validStatuses.has(statusParam) ? statusParam : "all";
+            activeType = validTypes.has(typeParam) ? typeParam : "all";
+            filterInput.value = q;
+          }
+
+          function writeUrlState() {
+            const params = new URLSearchParams(window.location.search);
+            const q = filterInput.value.trim();
+            if (q) params.set("q", q);
+            else params.delete("q");
+            if (activeStatus !== "all") params.set("status", activeStatus);
+            else params.delete("status");
+            if (activeType !== "all") params.set("type", activeType);
+            else params.delete("type");
+            const query = params.toString();
+            const next = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
+            window.history.replaceState(null, "", next);
+          }
 
           function updateFilter() {
-            const cards = document.querySelectorAll(".site-card");
             const term = filterInput.value.toLowerCase().trim();
             let visible = 0;
             for (const card of cards) {
               const data = card.getAttribute("data-filter") || "";
-              if (!term || data.includes(term)) {
-                card.classList.remove("hidden");
-                visible++;
-              } else {
-                card.classList.add("hidden");
-              }
+              const status = card.getAttribute("data-status") || "";
+              const type = card.getAttribute("data-type") || "";
+              const matches =
+                (!term || data.includes(term)) &&
+                (activeStatus === "all" || status === activeStatus) &&
+                (activeType === "all" || type === activeType);
+              card.classList.toggle("hidden", !matches);
+              if (matches) visible++;
             }
+            const filtering = term !== "" || activeStatus !== "all" || activeType !== "all";
             if (filterCount) {
-              if (term && cards.length > 0) {
+              if (filtering && cards.length > 0) {
                 filterCount.textContent = `${visible} / ${cards.length}`;
               } else {
                 filterCount.textContent = "";
               }
+            }
+            if (filterEmpty) filterEmpty.hidden = !(filtering && visible === 0);
+            for (const section of document.querySelectorAll("[data-site-section]")) {
+              section.hidden = filtering && !section.querySelector(".site-card:not(.hidden)");
+            }
+            // Checks Status is the whole-collection summary; it no longer
+            // describes the collection once a search/dropdown filter is active.
+            for (const section of overallSections) {
+              section.hidden = filtering;
             }
             // The clear button lives inside the input and only exists visually
             // while there is something to clear.
             if (filterClear) {
               filterClear.hidden = filterInput.value === "";
             }
+            if (filterField) {
+              const hasCount = Boolean(filterCount && filterCount.textContent);
+              const hasClear = Boolean(filterClear && !filterClear.hidden);
+              filterField.dataset.suffix = hasCount && hasClear ? "both" : hasCount ? "count" : hasClear ? "clear" : "none";
+            }
           }
 
-          filterInput.addEventListener("input", updateFilter);
+          function applyStateFromUrl() {
+            readStateFromUrl();
+            syncSelects();
+            updateFilter();
+          }
+
+          function commitFilter() {
+            updateFilter();
+            writeUrlState();
+          }
+
+          filterInput.addEventListener("input", commitFilter);
 
           filterClear?.addEventListener("click", () => {
             filterInput.value = "";
-            updateFilter();
+            commitFilter();
             filterInput.focus();
           });
 
-          // Browsers may restore a previous query on reload without firing
-          // `input`, so sync the button (and the cards) with the real value.
-          updateFilter();
+          statusSelect?.addEventListener("change", () => {
+            activeStatus = validStatuses.has(statusSelect.value) ? statusSelect.value : "all";
+            syncSelects();
+            commitFilter();
+          });
+
+          typeSelect?.addEventListener("change", () => {
+            activeType = validTypes.has(typeSelect.value) ? typeSelect.value : "all";
+            syncSelects();
+            commitFilter();
+          });
+
+          window.addEventListener("popstate", applyStateFromUrl);
+          window.addEventListener("pageshow", (event) => {
+            if (event.persisted) applyStateFromUrl();
+          });
+
+          // URL is the source of truth on load; normalise defaults/invalid
+          // values out of the address bar without adding a history entry.
+          applyStateFromUrl();
+          writeUrlState();
         }
       })();
     </script>
@@ -159,6 +354,7 @@ const { title, showFilter = true } = Astro.props;
 
 <style is:global>
   :root {
+    color-scheme: light;
     --color-bg: #f8f9fa;
     --color-surface: #ffffff;
     --color-text: #212529;
@@ -171,11 +367,27 @@ const { title, showFilter = true } = Astro.props;
     --color-warn: #ffc107;
     --color-link: #0d6efd;
     --radius: 8px;
+    --control-height: 2.2rem;
     --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   }
 
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-bg: #1a1d23;
+    --color-surface: #252830;
+    --color-text: #e9ecef;
+    --color-text-secondary: #adb5bd;
+    --color-border: #3a3d44;
+    --color-up: #28a745;
+    --color-down: #dc3545;
+    --color-dead: #6c757d;
+    --color-link: #5c9eff;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
       --color-bg: #1a1d23;
       --color-surface: #252830;
       --color-text: #e9ecef;
@@ -262,6 +474,63 @@ const { title, showFilter = true } = Astro.props;
     background: var(--color-bg);
   }
 
+  .theme-toggle {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--control-height);
+    height: var(--control-height);
+    padding: 0;
+    flex-shrink: 0;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--color-link);
+    color: var(--color-link);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+
+  .theme-toggle .theme-icon {
+    display: none;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  :root[data-theme-mode="light"] .theme-icon--light,
+  :root[data-theme-mode="dark"] .theme-icon--dark,
+  :root:not([data-theme-mode]) .theme-icon--system,
+  :root[data-theme-mode="system"] .theme-icon--system {
+    display: block;
+  }
+
+  /* Keep room for the theme switch and search button on narrow phones: the
+     logo mark alone still names the site through its aria-label. */
+  @media (max-width: 480px) {
+    .header-inner {
+      gap: 0.5rem;
+    }
+
+    .logo-text {
+      display: none;
+    }
+  }
+
   /*
    * The hidden attribute is how a page opts out of the filter (site detail
    * pages). The flex rules below would otherwise beat the UA `display: none`,
@@ -277,7 +546,8 @@ const { title, showFilter = true } = Astro.props;
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    flex-shrink: 0;
+    flex: 0 1 auto;
+    min-width: 0;
   }
 
   .filter-field {
@@ -290,9 +560,11 @@ const { title, showFilter = true } = Astro.props;
     appearance: none;
     -webkit-appearance: none;
     width: 260px;
-    /* Right padding reserves room for the clear button inside the field. */
-    padding: 0.4rem 1.9rem 0.4rem 0.75rem;
-    font-size: 0.85rem;
+    max-width: 100%;
+    height: var(--control-height);
+    /* Right padding grows with the in-field count/clear suffix (see below). */
+    padding: 0 0.75rem;
+    font-size: 0.82rem;
     background: var(--color-bg);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
@@ -313,6 +585,54 @@ const { title, showFilter = true } = Astro.props;
 
   .filter-input::-webkit-search-cancel-button {
     display: none;
+  }
+
+  .filter-field[data-suffix="clear"] .filter-input {
+    padding-right: 1.9rem;
+  }
+
+  .filter-field[data-suffix="count"] .filter-input {
+    padding-right: 4.4rem;
+  }
+
+  .filter-field[data-suffix="both"] .filter-input {
+    padding-right: 5.45rem;
+  }
+
+  .filter-select {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    min-width: 0;
+    height: var(--control-height);
+    padding: 0 1.8rem 0 0.7rem;
+    font: inherit;
+    font-size: 0.82rem;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%236c757d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.55rem center;
+    background-size: 0.7rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s, color 0.15s;
+  }
+
+  .filter-select:hover {
+    border-color: color-mix(in srgb, var(--color-text-secondary) 55%, var(--color-border));
+  }
+
+  .filter-select:focus-visible {
+    border-color: var(--color-link);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-link) 20%, transparent);
+  }
+
+  .filter-select[data-active="true"] {
+    border-color: var(--color-link);
+    color: var(--color-link);
   }
 
   .filter-clear {
@@ -349,10 +669,36 @@ const { title, showFilter = true } = Astro.props;
   }
 
   .filter-count {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    display: none;
     font-size: 0.75rem;
     color: var(--color-text-secondary);
     white-space: nowrap;
-    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  .filter-field[data-suffix="count"] .filter-count,
+  .filter-field[data-suffix="both"] .filter-count {
+    display: block;
+  }
+
+  .filter-field[data-suffix="both"] .filter-count {
+    right: 1.95rem;
+  }
+
+  .filter-empty {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--color-text-secondary);
+  }
+
+  .filter-empty[hidden],
+  .section[hidden] {
+    display: none;
   }
 
   main.container {
@@ -426,14 +772,20 @@ const { title, showFilter = true } = Astro.props;
 
     .header-search.open {
       display: flex;
+      flex-wrap: wrap;
     }
 
     .filter-field {
-      flex: 1;
+      flex: 1 1 100%;
     }
 
     .filter-input {
       width: 100%;
     }
+
+    .filter-select {
+      flex: 1 1 0;
+    }
+
   }
 </style>
