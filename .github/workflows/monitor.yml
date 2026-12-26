@@ -31,13 +31,33 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Playwright's Chromium download is the slowest part of every run and the
+      # revision is pinned by the lockfile, so keep it between runs. The key is
+      # exact on the lockfile; when Playwright changes, restore-keys gives a
+      # warm cache and the install step below adds the new browser revision.
+      - name: Cache Playwright Chromium
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+
       # The monitor re-checks an answer it could not attribute to the site —
       # a Cloudflare WAF challenge, or a non-Cloudflare 403 — in a real browser.
       # Without this browser a WAF-blocked check is recorded BLOCKED (which
       # counts as up) instead of ever being seen as a real page, so the install
       # is part of the monitoring semantics, not a nicety.
       - name: Install Playwright browser (Chromium)
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install chromium --with-deps
+
+      # Browser binaries are cacheable; the OS packages Playwright needs are
+      # not. Install those even on a cache hit so the cached browser can launch.
+      - name: Install Playwright system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
 
       # Only IPv6 goes through WARP: GitHub runners have no native IPv6, so the
       # IPv6-only trackers still need the tunnel, while IPv4 keeps using the
