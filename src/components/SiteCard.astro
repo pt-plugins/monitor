@@ -95,6 +95,9 @@ function uptimeClass(pct: number): string {
   .site-card[data-status="up"] {
     border-left-color: var(--color-up);
   }
+  .site-card[data-status="blocked"] {
+    border-left-color: var(--color-blocked);
+  }
   .site-card[data-status="down"] {
     border-left-color: var(--color-down);
   }
@@ -232,7 +235,7 @@ function uptimeClass(pct: number): string {
   }
 
   .day-dot--up { background: var(--color-up); }
-  .day-dot--blocked { background: #607D8B; }
+  .day-dot--blocked { background: var(--color-blocked); }
   .day-dot--down { background: var(--color-down); }
   .day-dot--mixed { background: var(--color-warn); }
   .day-dot--nodata { background: var(--color-border); }

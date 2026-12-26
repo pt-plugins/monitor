@@ -485,7 +485,15 @@ export function computeSiteSummaries(): SiteSummary[] {
       currentStatus = "dead";
     } else {
       const dataDays = dailyStatus.filter((s) => s !== "nodata");
-      currentStatus = dataDays.length > 0 && dataDays.every((s) => s === "down") ? "down" : "up";
+      if (dataDays.length > 0 && dataDays.every((s) => s === "down")) {
+        currentStatus = "down";
+      } else if (dataDays.length > 0 && dataDays.every((s) => s === "blocked")) {
+        // A whole week of WAF challenges is neither an outage nor a confirmed
+        // success: keep it apart from up sites so the dashboard can say so.
+        currentStatus = "blocked";
+      } else {
+        currentStatus = "up";
+      }
       if (csr) {
         currentLatency = csr.latency;
       }
@@ -513,8 +521,8 @@ export function computeSiteSummaries(): SiteSummary[] {
   });
 
   summaries.sort((a, b) => {
-    const order = { up: 0, down: 1, dead: 2 };
-    const d = (order[a.currentStatus] ?? 3) - (order[b.currentStatus] ?? 3);
+    const order = { up: 0, blocked: 1, down: 2, dead: 3 };
+    const d = (order[a.currentStatus] ?? 4) - (order[b.currentStatus] ?? 4);
     return d !== 0 ? d : a.name.localeCompare(b.name);
   });
   cachedSummaries = summaries;

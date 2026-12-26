@@ -152,7 +152,7 @@ export interface SiteSummary {
   favicon: string;
   faviconUrl: string | null;
   isDead: boolean;
-  currentStatus: "up" | "down" | "dead";
+  currentStatus: "up" | "blocked" | "down" | "dead";
   currentLatency: number | null;
   /**
    * First URL in the site definition, decoded. The monitor probes a site's URLs

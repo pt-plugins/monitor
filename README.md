@@ -83,10 +83,11 @@ degrades to the same tile.
    the check is **UP**; if it does not, the check is **BLOCKED** — the origin was never observed.
    Non-Cloudflare 403s take the same browser fallback but stay **DOWN** when it fails, since the origin did answer.
 7. A **BLOCKED** check is not an outage. It counts as available in uptime percentages and in the site card's
-   left-edge week status (so the dashboard reads the site as up), while the per-check history keeps the `blocked`
-   badge so the reason a probe was not the site's own answer stays visible. A day whose checks were all blocked is
-   drawn blue-grey (`#607D8B`) in the site card's day-dots strip rather than up-green. A site is only **DOWN** when
-   every URL failed without a WAF answering for it.
+   left-edge week status, while the per-check history keeps the `blocked` badge so the reason a probe was not the
+   site's own answer stays visible. A day whose checks were all blocked is drawn brown (`#795548`) in the site
+   card's day-dots strip rather than up-green. A site whose measured days in the last 7 days are all blocked is
+   classed **BLOCKED** and listed last under *Up Sites*; a site is only **DOWN** when every URL failed without a
+   WAF answering for it for the whole week, and those sites get their own *Down Sites* section.
 8. Concurrency limited to 5 sites at a time via `p-queue`
 9. Results saved to `data/uptime/YYYY/MM/DD/HH_MM.json`
 
@@ -156,9 +157,11 @@ renewed automatically — so it gets the longer notice. The section heading carr
 
 ### Checks Status (dashboard)
 
-The index page (`src/pages/index.astro`) opens with one **Checks Status** panel above *Active Sites*. Its heading row
+The index page (`src/pages/index.astro`) opens with one **Checks Status** panel above *Up Sites* (followed by *Down
+Sites* and *Dead Sites* when non-empty). Its heading row
 carries the last-updated stamp — rendered in **UTC**, like every other check timestamp on the site, whatever zone the
-build machine happens to be in. Below it sit the five counters (Sites / Up / Down / Dead / Uptime) and the check heatmap
+build machine happens to be in. Below it sit the five counters (Sites / Up (+Blocked) / Down / Dead / Uptime — the Up
+tile reads `340(+5)` when 5 sites are blocked — and Uptime counts blocked sites as available) and the check heatmap
 (`src/components/CheckHeatmap.astro`). Both blocks keep their natural size and are centred as a pair — the spare width
 is left on either side rather than stretched into wide, empty tiles or a gap between them — and they stack below 55rem.
 The counters say how the sites are doing right now, the heatmap whether monitoring is actually running — a

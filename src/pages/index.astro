@@ -11,10 +11,17 @@ const checkCounts = computeDailyCheckCounts();
 
 const total = summaries.length;
 const upCount = summaries.filter((s) => s.currentStatus === "up").length;
+const blockedCount = summaries.filter((s) => s.currentStatus === "blocked").length;
 const downCount = summaries.filter((s) => s.currentStatus === "down").length;
 const deadCount = summaries.filter((s) => s.currentStatus === "dead").length;
-const overallUptime = total > 0 ? Math.round((upCount / (total - deadCount)) * 100) || 100 : 100;
-const activeSites = summaries.filter((s) => s.currentStatus !== "dead");
+const overallUptime = total > 0 ? Math.round(((upCount + blockedCount) / (total - deadCount)) * 100) || 100 : 100;
+// Blocked sites stay grouped with the up sites, after them: a WAF challenge is
+// not an outage, but it is not a confirmed answer either.
+const upSites = [
+  ...summaries.filter((s) => s.currentStatus === "up"),
+  ...summaries.filter((s) => s.currentStatus === "blocked"),
+];
+const downSites = summaries.filter((s) => s.currentStatus === "down");
 const deadSites = summaries.filter((s) => s.currentStatus === "dead");
 
 function formatTime(iso: string | null): string {
@@ -45,8 +52,10 @@ function formatTime(iso: string | null): string {
           <span class="stat-label">Sites</span>
         </div>
         <div class="stat-item stat-item--up">
-          <span class="stat-number">{upCount}</span>
-          <span class="stat-label">Up</span>
+          <span class="stat-number">
+            {upCount}<span class="stat-blocked">(+{blockedCount})</span>
+          </span>
+          <span class="stat-label">Up (+Blocked)</span>
         </div>
         <div class="stat-item stat-item--down">
           <span class="stat-number">{downCount}</span>
@@ -74,15 +83,23 @@ function formatTime(iso: string | null): string {
     ) : (
       <>
         <section class="section">
-          <h2 class="section-title">Active Sites</h2>
-          {activeSites.length > 0 ? (
+          <h2 class="section-title">Up Sites</h2>
+          {upSites.length > 0 ? (
             <div class="site-grid">
-              {activeSites.map((site) => <SiteCard site={site} />)}
+              {upSites.map((site) => <SiteCard site={site} />)}
             </div>
           ) : (
-            <p class="empty">No active sites.</p>
+            <p class="empty">No up sites.</p>
           )}
         </section>
+        {downSites.length > 0 && (
+          <section class="section">
+            <h2 class="section-title section-title--down">Down Sites</h2>
+            <div class="site-grid">
+              {downSites.map((site) => <SiteCard site={site} />)}
+            </div>
+          </section>
+        )}
         {deadSites.length > 0 && (
           <section class="section">
             <h2 class="section-title section-title--dead">Dead Sites</h2>
@@ -206,6 +223,13 @@ function formatTime(iso: string | null): string {
   .stat-item--dead .stat-number { color: var(--color-dead); }
   .stat-item--uptime .stat-number { color: var(--color-up); }
 
+  .stat-blocked {
+    font-size: 0.62em;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-left: 0.15em;
+  }
+
   .site-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -235,6 +259,10 @@ function formatTime(iso: string | null): string {
 
   .section-title--dead {
     color: var(--color-dead);
+  }
+
+  .section-title--down {
+    color: var(--color-down);
   }
 
   .empty {

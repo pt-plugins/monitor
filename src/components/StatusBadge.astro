@@ -74,10 +74,10 @@ const labels: Record<string, string> = {
 
   /* A WAF answered for the site: not an outage, not an observed success. */
   .badge--blocked {
-    background: color-mix(in srgb, var(--color-text-secondary) 15%, transparent);
-    color: var(--color-text-secondary);
+    background: color-mix(in srgb, var(--color-blocked) 15%, transparent);
+    color: var(--color-blocked);
   }
   .badge--blocked .badge-dot {
-    background: var(--color-text-secondary);
+    background: var(--color-blocked);
   }
 </style>
