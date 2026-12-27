@@ -86,8 +86,8 @@
     "id": "52bt",
     "name": "52BT",
     "urls": [
-      "https://1czr17js.529075.xyz/",
-      "https://5dnq5vkq.529076.xyz/"
+      "https://ofp2vaxq.529075.xyz/",
+      "https://f2cwrflq.529076.xyz/"
     ],
     "type": "public",
     "description": "52BT is a Public tracker for MOVIES / TV / MUSIC / GENERAL",
@@ -1659,7 +1659,7 @@
     "type": "private",
     "description": "",
     "favicon": "",
-    "isDead": false
+    "isDead": true
   },
   {
     "id": "hdbits",
@@ -2506,10 +2506,10 @@
     "urls": [
       "https://magnetcatcat.com/",
       "https://clmclm.com/",
-      "https://u7ngg047.8800591.xyz/",
-      "https://iwnczqz9.8800592.xyz/",
-      "https://k1dmgrpo.8800593.xyz/",
-      "https://i5s2o6zc.8800594.xyz/"
+      "https://m4a7gbc5.8800591.xyz/",
+      "https://lweacggi.8800592.xyz/",
+      "https://c17ckwm5.8800593.xyz/",
+      "https://4cgdqndp.8800594.xyz/"
     ],
     "type": "public",
     "description": "Magnet Cat is a Public Tracker for MOVIES / TV / GENERAL",
@@ -3614,7 +3614,7 @@
       "uggcf://ergebsyvk.pyho/"
     ],
     "type": "private",
-    "description": "RetroFlix is a Private site for Classic Movies / TV / General Releases",
+    "description": "RetroFlix (RFX) is a Private Torrent Tracker for Classic Movies / TV / General Releases",
     "favicon": "",
     "isDead": false
   },
@@ -4412,7 +4412,7 @@
     "id": "torrentsome",
     "name": "Torrentsome",
     "urls": [
-      "https://torrentsome276.com/"
+      "https://torrentsome278.com/"
     ],
     "type": "public",
     "description": "Torrentsome（토렌트썸）是韩国公共 BT 索引站，收录韩国影视、综艺、音乐、动画等资源",
@@ -4423,7 +4423,7 @@
     "id": "torrenttip",
     "name": "Torrenttip",
     "urls": [
-      "https://torrenttip256.top/"
+      "https://torrenttip258.top/"
     ],
     "type": "public",
     "description": "Torrenttip（토렌트팁）是韩国公共 BT 索引站，收录韩国影视、综艺、音乐等资源",
@@ -4713,13 +4713,13 @@
     "id": "worldtorrent",
     "name": "World-torrent",
     "urls": [
-      "https://www.darkfox8.cc/",
-      "https://www.wikibox.mom/",
-      "https://www.vidlox.mom/",
-      "https://www.oxtorrent8.cc/",
-      "https://www.sharkibox.ws/",
+      "https://darkfox.rocks/",
+      "https://vidlox.rocks/",
+      "https://wikibox.rocks/",
+      "https://www.sharkibox.mom/",
       "https://www.worldivx.mom/",
       "https://www.workino.mom/",
+      "https://oxtorrent.rocks/",
       "https://www.torrent911.mom/"
     ],
     "type": "public",
