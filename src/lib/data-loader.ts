@@ -214,6 +214,33 @@ function computeUptime(entries: RunSiteEntry[]): { uptime: number; total: number
 }
 
 /**
+ * Per-site counters for one rolling window, exposed for static exports.
+ *
+ * Unlike `computeUptime`, a window without any samples reports `uptime: null`
+ * instead of pretending to be 100%. `up` and `blocked` are kept apart so a
+ * consumer can tell confirmed availability from unobserved WAF challenges.
+ */
+export function getSiteWindowStats(siteId: string, hours: number) {
+  const entries = recentEntries(siteId, hours);
+  let up = 0, blocked = 0, down = 0, latencySamples = 0;
+  for (const e of entries) {
+    if (e.status === "up") up++;
+    else if (e.status === "blocked") blocked++;
+    else down++;
+    if (e.latency !== null) latencySamples++;
+  }
+  const checks = entries.length;
+  return {
+    uptime: checks > 0 ? Math.round(((up + blocked) / checks) * 10000) / 100 : null,
+    checks,
+    up,
+    blocked,
+    down,
+    latencySamples,
+  };
+}
+
+/**
  * The latency figures for one window, from the checks in it that answered.
  *
  * Percentiles are nearest-rank: the value at `ceil(p/100 * n)` of the sorted

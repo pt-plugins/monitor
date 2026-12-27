@@ -1,5 +1,11 @@
 # Tracker Site Status
 
+[![Tracker Site Status overall uptime](https://pt-plugins.github.io/monitor/badges/overall.svg)](https://pt-plugins.github.io/monitor/)
+[![Sites](https://pt-plugins.github.io/monitor/badges/sites.svg)](https://pt-plugins.github.io/monitor/)
+[![Up (+Blocked)](https://pt-plugins.github.io/monitor/badges/up.svg)](https://pt-plugins.github.io/monitor/)
+[![Down](https://pt-plugins.github.io/monitor/badges/down.svg)](https://pt-plugins.github.io/monitor/)
+[![Dead](https://pt-plugins.github.io/monitor/badges/dead.svg)](https://pt-plugins.github.io/monitor/)
+
 Uptime monitoring for PT sites, driven by **GitHub Actions** and **Astro**.
 
 ## How It Works
@@ -324,6 +330,38 @@ is merged into the page's *Checks History* table, which is the single place reco
 - When the API reports rate limiting (403/429), loading stops early and the panel asks for a token.
 - The Cache API requires a secure context. On plain `http://` origins caching is skipped and files are always
   re-fetched.
+
+### Static JSON & Badges
+
+`pnpm build` also writes machine-readable exports alongside the pages. All of them come from the same
+build-time data as the site, so they refresh on the same deployment (a push to `main` or `build.yml`'s
+schedule). Each file carries `generatedAt` (build time) and `latestRun` (newest monitor run) so a consumer
+can see how fresh it is. None of them writes site URLs, descriptions, favicon paths, or request-override
+headers.
+
+- **`/monitor/status.json`** — one collection-wide snapshot: `schemaVersion`, `generatedAt`, `latestRun`,
+  `methodology`, `summary` (total / up / blocked / down / dead / uptimePct), and a compact `sites` array.
+  Each site has `id`, `name`, `type`, `status`, `latencyMs`, `checkedAt`, `latestCheck`, and `uptime`
+  percentages for `24h`, `7d` and `30d`.
+- **`/monitor/sites/<id>.json`** — detailed export for one site. Besides the envelope and identity it holds
+  per-window counters (`uptime`, `checks`, `up`, `blocked`, `down`, `latencySamples`), `latency7d`
+  (average / P90 / P95 / P99 plus the sample count), `daily` (date, uptime, checks, up; `null` uptime for an
+  unmeasured day), `checks` (the newest 336 results as timestamp / status / latencyMs) and `certificate`
+  (the SSL and domain expiry snapshot, or `null` when never collected).
+- **`/monitor/badges/<id>.svg`** — static SVG badge with the site name and current status; an up site also
+  shows its 24h uptime when that window has checks. **`/monitor/badges/overall.svg`** shows the overall
+  uptime on the same green/amber/red thresholds. **`/monitor/badges/sites.svg`**, **`up.svg`**, **`down.svg`**
+  and **`dead.svg`** show the dashboard counters (sites, up + blocked, down, dead) as individual badges.
+
+Status words match the dashboard's 7-day classification, while uptime is `(up + blocked) / checks` for the
+rolling window — the JSON endpoints reuse those same rules. A window with no checks is `null` rather than a
+made-up 100%, and `latestCheck` is the newest individual probe so consumers can tell it apart from the
+7-day `status`. Badges refresh only on deployment, and sites embedded in a GitHub README may also sit
+behind GitHub's image cache.
+
+The routes live in `src/pages/status.json.ts`, `src/pages/sites/[id].json.ts`,
+`src/pages/badges/[id].svg.ts` and `src/pages/badges/overall.svg.ts`; the shared builders are
+`src/lib/static-api.ts` and `src/lib/badge.ts`.
 
 ## Local Development
 
