@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-25T09:40:32.405Z",
+  "timestamp": "2026-12-28T10:35:01.516Z",
   "sites": {
     "0dayfiles": {
       "ssl": {
@@ -7,7 +7,7 @@
         "issuer": null,
         "trustError": null,
         "error": "EAI_AGAIN",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-08-28T14:30:01.000Z",
@@ -145,10 +145,10 @@
         "checkedAt": "2026-12-10T17:27:18.953Z"
       },
       "domain": {
-        "expiresAt": "2026-12-27T07:54:29.053Z",
+        "expiresAt": "2027-12-27T07:54:29.053Z",
         "registrar": "Name.com, Inc.",
         "error": null,
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "agsvpt": {
@@ -202,7 +202,7 @@
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-08-17T06:45:07.000Z",
@@ -403,7 +403,7 @@
         "expiresAt": null,
         "registrar": null,
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "audionews": {
@@ -427,7 +427,7 @@
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-04-13T02:45:49.000Z",
@@ -463,7 +463,7 @@
         "expiresAt": "2027-01-21T19:06:28.000Z",
         "registrar": "ME-NET",
         "error": null,
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "bangumimoe": {
@@ -502,13 +502,13 @@
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": null,
         "registrar": "Tucows",
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "beyondhd": {
@@ -547,7 +547,7 @@
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-04-22T07:48:12.182Z",
@@ -583,7 +583,7 @@
         "expiresAt": null,
         "registrar": "Name: GoDaddy.com, LLC",
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "bitpt": {
@@ -598,7 +598,7 @@
         "expiresAt": "2027-11-02T21:06:10.000Z",
         "registrar": "阿里云计算有限公司（万网）",
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "blueroms": {
@@ -613,7 +613,7 @@
         "expiresAt": null,
         "registrar": null,
         "error": "WHOIS ETIMEDOUT",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "blutopia": {
@@ -663,11 +663,11 @@
     },
     "btdirectory": {
       "ssl": {
-        "notAfter": "2027-01-27T14:07:16.000Z",
+        "notAfter": "2027-02-25T12:21:11.000Z",
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-12-06T23:59:59.000Z",
@@ -733,7 +733,7 @@
         "expiresAt": null,
         "registrar": null,
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "byrutor": {
@@ -808,7 +808,7 @@
         "expiresAt": "2027-01-18T03:03:41.950Z",
         "registrar": "Tucows Domains Inc.",
         "error": null,
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "catorrent": {
@@ -837,8 +837,8 @@
       "domain": {
         "expiresAt": null,
         "registrar": null,
-        "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "error": "WHOIS ECONNREFUSED",
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "ceskeforum": {
@@ -862,7 +862,7 @@
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-09-03T18:02:15.000Z",
@@ -903,11 +903,11 @@
     },
     "cinematik": {
       "ssl": {
-        "notAfter": "2027-01-26T01:14:44.000Z",
+        "notAfter": "2027-03-27T01:13:36.000Z",
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2031-11-14T04:22:12.000Z",
@@ -933,11 +933,11 @@
     },
     "clearjav": {
       "ssl": {
-        "notAfter": "2027-01-25T15:26:34.000Z",
+        "notAfter": "2027-02-23T17:00:22.000Z",
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-28T11:04:12.784Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2028-01-15T09:37:48.000Z",
@@ -1057,7 +1057,7 @@
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2035-03-19T23:59:59.000Z",
@@ -1183,7 +1183,7 @@
         "expiresAt": "2024-08-03T23:59:59.000Z",
         "registrar": "Tucows.com Co.",
         "error": null,
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "dicmusic": {
@@ -1222,7 +1222,7 @@
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-10-01T13:23:42.000Z",
@@ -1248,11 +1248,11 @@
     },
     "divxtotal": {
       "ssl": {
-        "notAfter": "2027-01-27T00:46:02.000Z",
+        "notAfter": "2027-03-27T02:20:26.000Z",
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-12-19T08:46:11.734Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-11-25T05:51:32.630Z",
@@ -1303,7 +1303,7 @@
         "expiresAt": "2027-08-20T11:54:26.254Z",
         "registrar": "Cloudflare, Inc.",
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "dstudio": {
@@ -1363,7 +1363,7 @@
         "expiresAt": null,
         "registrar": "Stanco d.o.o.",
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "emuwarez": {
@@ -1378,7 +1378,7 @@
         "expiresAt": "2027-10-24T13:07:35.000Z",
         "registrar": "Arsys Internet, S.L. dba NICLINE.COM",
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "epublibre": {
@@ -1582,7 +1582,7 @@
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2029-02-05T08:11:14.761Z",
@@ -1627,7 +1627,7 @@
         "issuer": "Sectigo Limited",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-12-16T13:49:48.965Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-10-15T21:41:46.000Z",
@@ -1683,11 +1683,11 @@
     },
     "hdarea": {
       "ssl": {
-        "notAfter": "2027-02-22T19:35:42.000Z",
+        "notAfter": "2027-02-26T02:16:57.000Z",
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2028-07-13T10:07:19.000Z",
@@ -1696,28 +1696,13 @@
         "checkedAt": "2026-12-16T13:49:48.965Z"
       }
     },
-    "hdbao": {
-      "ssl": {
-        "notAfter": "2027-03-03T17:50:38.000Z",
-        "issuer": "Google Trust Services",
-        "trustError": null,
-        "error": null,
-        "checkedAt": "2026-12-04T13:44:25.274Z"
-      },
-      "domain": {
-        "expiresAt": "2034-01-31T03:44:45.000Z",
-        "registrar": "Cloudflare, Inc.",
-        "error": null,
-        "checkedAt": "2026-12-16T13:49:48.965Z"
-      }
-    },
     "hdbits": {
       "ssl": {
-        "notAfter": "2027-01-25T20:32:25.000Z",
+        "notAfter": "2027-02-23T20:49:32.000Z",
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-28T11:04:12.784Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2033-03-20T14:18:59.161Z",
@@ -1732,13 +1717,13 @@
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-08-14T05:58:48.277Z",
         "registrar": "GoDaddy.com, LLC",
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "hdcity": {
@@ -1837,7 +1822,7 @@
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-10-27T14:06:19.405Z",
@@ -1852,7 +1837,7 @@
         "issuer": null,
         "trustError": null,
         "error": "no HTTPS URL",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-05-04T03:45:48.915Z",
@@ -1927,13 +1912,13 @@
         "issuer": null,
         "trustError": null,
         "error": "ETIMEDOUT",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": null,
         "registrar": null,
         "error": "WHOIS ENOTFOUND",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "hdupt": {
@@ -1993,7 +1978,7 @@
         "expiresAt": "2027-01-20T02:27:42.000Z",
         "registrar": "NameCheap, Inc.",
         "error": null,
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "hhanclub": {
@@ -2077,13 +2062,13 @@
         "issuer": null,
         "trustError": null,
         "error": "ETIMEDOUT",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": null,
         "registrar": null,
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "huno": {
@@ -2178,11 +2163,11 @@
     },
     "itzmx": {
       "ssl": {
-        "notAfter": "2027-02-21T14:29:26.000Z",
+        "notAfter": "2027-03-27T03:42:51.000Z",
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-02-04T14:47:06.000Z",
@@ -2203,7 +2188,7 @@
         "expiresAt": null,
         "registrar": "Name: InterNetX GmbH",
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "jptv4us": {
@@ -2302,7 +2287,7 @@
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-12-23T00:00:00.000Z",
@@ -2323,7 +2308,7 @@
         "expiresAt": null,
         "registrar": null,
         "error": "WHOIS ENOTFOUND",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "knaben": {
@@ -2452,7 +2437,7 @@
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-05-25T18:10:17.382Z",
@@ -2518,7 +2503,7 @@
         "expiresAt": null,
         "registrar": "NameCheap, Inc (https://www.namecheap.com)",
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "luckpt": {
@@ -2533,7 +2518,7 @@
         "expiresAt": null,
         "registrar": null,
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "luminarr": {
@@ -2602,7 +2587,7 @@
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-04-20T02:19:34.000Z",
@@ -2623,7 +2608,7 @@
         "expiresAt": null,
         "registrar": "Name: IMMATERIALISM LIMITED",
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "march": {
@@ -2683,7 +2668,7 @@
         "expiresAt": "2027-12-21T06:20:02.000Z",
         "registrar": "NameCheap, Inc.",
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "milkie": {
@@ -2707,7 +2692,7 @@
         "issuer": null,
         "trustError": null,
         "error": "no HTTPS URL",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-07-14T21:42:03.000Z",
@@ -2748,11 +2733,11 @@
     },
     "musopia": {
       "ssl": {
-        "notAfter": "2027-01-28T02:31:53.000Z",
+        "notAfter": "2027-03-28T02:59:44.000Z",
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-12-16T13:49:48.965Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-05-17T10:15:49.000Z",
@@ -3028,7 +3013,7 @@
         "expiresAt": "2027-01-22T19:07:52.583Z",
         "registrar": "PDR Ltd. d/b/a PublicDomainRegistry.com",
         "error": null,
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "novahd": {
@@ -3108,11 +3093,11 @@
     },
     "onlyencodes": {
       "ssl": {
-        "notAfter": "2027-01-26T01:30:45.000Z",
+        "notAfter": "2027-03-26T04:28:15.000Z",
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-28T11:04:12.784Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-07-19T16:37:06.000Z",
@@ -3133,7 +3118,7 @@
         "expiresAt": null,
         "registrar": null,
         "error": "WHOIS ENOTFOUND",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "opensharing": {
@@ -3208,7 +3193,7 @@
         "expiresAt": "2027-01-09T19:17:14.000Z",
         "registrar": "NameCheap, Inc.",
         "error": null,
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "pandapt": {
@@ -3283,7 +3268,7 @@
         "expiresAt": "2027-01-24T07:29:57.446Z",
         "registrar": "Porkbun LLC",
         "error": null,
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "piggo": {
@@ -3307,7 +3292,7 @@
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-08-13T12:30:21.000Z",
@@ -3333,11 +3318,11 @@
     },
     "plugintorrent": {
       "ssl": {
-        "notAfter": "2027-01-28T06:57:16.000Z",
+        "notAfter": "2027-02-26T05:22:30.000Z",
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-12-01T20:06:20.631Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-11-16T18:40:10.000Z",
@@ -3412,7 +3397,7 @@
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2028-01-18T12:22:43.000Z",
@@ -3562,7 +3547,7 @@
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-05-01T10:37:51.000Z",
@@ -3673,7 +3658,7 @@
         "expiresAt": null,
         "registrar": "Name: Tucows.com Co.",
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "railgunpt": {
@@ -3832,13 +3817,13 @@
         "issuer": null,
         "trustError": null,
         "error": "ETIMEDOUT",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": null,
         "registrar": null,
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "rutor": {
@@ -3877,7 +3862,7 @@
         "issuer": null,
         "trustError": null,
         "error": "no HTTPS URL",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-02-16T21:00:00.000Z",
@@ -4078,7 +4063,7 @@
         "expiresAt": null,
         "registrar": null,
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "skidrowrepack": {
@@ -4237,7 +4222,7 @@
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-10-17T04:54:19.000Z",
@@ -4273,7 +4258,7 @@
         "expiresAt": "2029-11-01T07:51:59.000Z",
         "registrar": "NameSilo,LLC",
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "tccf": {
@@ -4318,7 +4303,7 @@
         "expiresAt": "2027-01-26T09:06:32.000Z",
         "registrar": "Spaceship, Inc.",
         "error": null,
-        "checkedAt": "2026-12-16T13:49:48.965Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "thegeeks": {
@@ -4327,7 +4312,7 @@
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-04-14T16:48:19.763Z",
@@ -4477,7 +4462,7 @@
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-06-06T06:46:23.000Z",
@@ -4518,11 +4503,11 @@
     },
     "torrentgalaxyclone": {
       "ssl": {
-        "notAfter": "2027-01-26T13:36:32.000Z",
+        "notAfter": "2027-03-26T19:42:00.000Z",
         "issuer": "Let's Encrypt",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-12-16T13:49:48.965Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-10-28T14:16:23.709Z",
@@ -4588,7 +4573,7 @@
         "expiresAt": null,
         "registrar": null,
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "torrentscsv": {
@@ -4638,17 +4623,17 @@
     },
     "totheglory": {
       "ssl": {
-        "notAfter": "2027-01-26T12:42:17.000Z",
+        "notAfter": "2027-02-24T15:22:34.000Z",
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-28T11:04:12.784Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": null,
         "registrar": null,
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "trancetraffic": {
@@ -4867,7 +4852,7 @@
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-25T11:52:20.584Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-11-12T21:15:10.717Z",
@@ -4908,11 +4893,11 @@
     },
     "wihd": {
       "ssl": {
-        "notAfter": "2027-01-25T22:59:35.000Z",
+        "notAfter": "2027-02-23T21:43:04.000Z",
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-11-28T11:04:12.784Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-03-23T23:24:21.000Z",
@@ -5023,7 +5008,7 @@
         "expiresAt": null,
         "registrar": null,
         "error": "WHOIS ETIMEDOUT",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "xxxclub": {
@@ -5073,11 +5058,11 @@
     },
     "yinguskg": {
       "ssl": {
-        "notAfter": "2027-01-25T12:04:40.000Z",
+        "notAfter": "2027-02-23T12:20:50.000Z",
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-12-10T17:27:18.953Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-03-15T00:31:17.000Z",
@@ -5167,13 +5152,13 @@
         "issuer": null,
         "trustError": null,
         "error": "no HTTPS URL",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": null,
         "registrar": null,
         "error": "no expiration date in WHOIS record",
-        "checkedAt": "2026-12-25T09:40:32.405Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       }
     },
     "zhuque": {
@@ -5193,11 +5178,11 @@
     },
     "zmpt": {
       "ssl": {
-        "notAfter": "2027-01-27T12:14:46.000Z",
+        "notAfter": "2027-02-25T10:43:13.000Z",
         "issuer": "Google Trust Services",
         "trustError": null,
         "error": null,
-        "checkedAt": "2026-12-01T20:06:20.631Z"
+        "checkedAt": "2026-12-28T10:35:01.516Z"
       },
       "domain": {
         "expiresAt": "2027-09-24T01:33:59.000Z",
